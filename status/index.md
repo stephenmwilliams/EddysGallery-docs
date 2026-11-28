@@ -25,7 +25,7 @@ permalink: /status/
 | Content copied from the old site | ✅ Done |
 | Edwin checks the copied details | 🟡 Ready to start |
 | Email alerts for enquiries | ⬜ Next |
-| Online test site (staging) | ⬜ Planned |
+| Online test site (on the NAS, eddysgallery.stephenwilliams.net) | 🟡 Packaged, being deployed |
 | Switch eddysgallery.co.uk to the new site | ⬜ Planned |
 | Shop | ⬜ Later |
 

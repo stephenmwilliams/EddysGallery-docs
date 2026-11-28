@@ -18,11 +18,22 @@ nav_order: 1
 
 ![The login page](images/01-login.png)
 
-{: .note }
-Until the new website goes live, the admin area is on a test address. Stephen will give you that address and your password.
-
 {: .warning }
 The **Forgot password?** link won't send an email yet, because the website can't send emails until that's set up. If you forget your password, ask Stephen to reset it for you.
+
+## Opening the test website
+
+Until the new website replaces the old one, it lives at a private test address: **eddysgallery.stephenwilliams.net**. Only you and Stephen can open it.
+
+1. Go to **eddysgallery.stephenwilliams.net** (or **eddysgallery.stephenwilliams.net/admin** to go straight to the admin area).
+2. A Cloudflare page asks for your **email address**. Type it and click **Send me a code**.
+3. Check your email for a message from Cloudflare containing a 6-digit code. Type the code into the page.
+4. The website opens. You stay signed in for 30 days on that computer or phone.
+
+Then log in to the admin area as described above, with the password Stephen gives you.
+
+{: .note }
+The email code only proves who you are to the test site. Your admin password is separate. Once the new website goes live at eddysgallery.co.uk, the email code step disappears.
 
 ## The dashboard
 

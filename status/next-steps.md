@@ -26,14 +26,12 @@ In order. Each step can ship on its own.
 
 - Use Next.js draft mode so the admin's preview button shows unpublished paintings and posts to a signed-in user.
 
-## 3. Online test site (staging)
+## 3. Online test site
 
-*About a weekend*
+*In progress*
 
-- Managed Postgres, and Payload migrations instead of the automatic dev schema push.
-- Move images to Cloudflare R2 (`@payloadcms/storage-s3`).
-- Deploy to Vercel at a test address, e.g. `new.eddysgallery.co.uk`.
-- Run the importer against staging, then create Edwin's account.
+- Docker image, migrations and a Portainer stack for the home NAS, published at `eddysgallery.stephenwilliams.net` through a Cloudflare Tunnel, behind Cloudflare Access. See [Test site on the NAS](../architecture/nas.html).
+- Load the content, then create Edwin's account.
 - Fix the lint configuration, replace the template tests, and add a GitHub Actions check.
 
 ## 4. Edwin's review
