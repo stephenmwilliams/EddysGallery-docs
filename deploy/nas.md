@@ -9,7 +9,7 @@ permalink: /deploy/nas/
 
 This guide sets up the test site on the UGREEN NAS, step by step. When you've finished, **https://eddysgallery.stephenwilliams.net** shows the new website, and only Stephen and Edwin can open it.
 
-The site runs as two Docker containers in a Portainer stack, one for the website and one for the database. The **cloudflared** already running on the NAS publishes it through your existing Cloudflare Tunnel, so no ports are opened on the router. **Cloudflare Access** asks visitors for an emailed one-time code before they reach the site.
+The site runs as three Docker containers in a Portainer stack: the website, its database, and a small updater that installs new versions of the website by itself. The **cloudflared** already running on the NAS publishes it through your existing Cloudflare Tunnel, so no ports are opened on the router. **Cloudflare Access** asks visitors for an emailed one-time code before they reach the site.
 
 For how the pieces fit together, see [Architecture → Test site on the NAS](../../architecture/nas.html).
 
@@ -88,7 +88,7 @@ scripts/nas/make-stack-env.sh /volume1/docker/eddysgallery
 cat ~/.config/eddysgallery/stack.env
 ```
 
-You'll see six lines like this:
+You'll see eight lines like this:
 
 ```bash
 DATA_DIR=/volume1/docker/eddysgallery
@@ -97,6 +97,8 @@ POSTGRES_PASSWORD=3f9c…        # generated
 PAYLOAD_SECRET=a81e…           # generated
 IMAGE_TAG=latest
 LAN_PORT=3080
+GHCR_USER=stephenmwilliams
+GHCR_TOKEN=                    # fill in: see step 4
 ```
 
 Keep this window open, because you'll paste these lines into Portainer in step 5.
@@ -136,6 +138,8 @@ The image is private, like the repo, so Portainer needs a read-only GitHub token
 
 4. Click **Add registry**.
 
+**Give the same token to the updater:** paste it after `GHCR_TOKEN=` in `stack.env` (step 3), or straight into Portainer in step 5. The updater container uses it to fetch new versions of the website.
+
 ---
 
 ## Step 5: Deploy the stack
@@ -144,7 +148,7 @@ The image is private, like the repo, so Portainer needs a read-only GitHub token
 2. **Name:** `eddysgallery`.
 3. **Build method:** **Web editor**.
 4. Paste the whole of [`deploy/nas/docker-compose.yml`](https://github.com/stephenmwilliams/EddysGallery/blob/main/deploy/nas/docker-compose.yml) into the editor.
-5. Scroll down to **Environment variables** and click **Advanced mode**. Paste the six lines from `stack.env` (step 3). Switch back to **Simple mode** to check that six variables appear.
+5. Scroll down to **Environment variables** and click **Advanced mode**. Paste the eight lines from `stack.env` (step 3), with `GHCR_TOKEN` filled in. Switch back to **Simple mode** to check that eight variables appear.
 6. Click **Deploy the stack**.
 
 Portainer pulls `postgres:17.11-alpine` and the site image, then starts both containers.
@@ -155,6 +159,7 @@ Portainer pulls `postgres:17.11-alpine` and the site image, then starts both con
    |:----------|:------|
    | `eddysgallery-db-1` | running, **healthy** |
    | `eddysgallery-app-1` | running, **healthy** |
+   | `eddysgallery-updater-1` | running |
 
    On its first start the app creates the database tables, which takes a few seconds. To watch it, click `eddysgallery-app-1` → **Logs**.
 
@@ -330,11 +335,18 @@ Use a phone with **Wi-Fi turned off** (mobile data), or a private browser window
 
 ## Updating the site later
 
+Updates install themselves:
+
 1. Push changes to `main` on GitHub.
-2. Wait for **Actions → Build image** to go green (a few minutes).
-3. In Portainer → **Stacks → eddysgallery**, open the **Editor** tab and click **Update the stack**, with **Re-pull image and redeploy** turned on.
+2. **Actions → Build image** builds a new image (about 4 minutes).
+3. Within 5 minutes after that, the `updater` container notices the new image, pulls it and restarts the website with it. The site is unavailable for a few seconds while it restarts.
 
 Content and images aren't touched. Any new database migrations run automatically when the app starts.
+
+To see what it did, open Portainer → **Containers → eddysgallery-updater-1 → Logs**. To update straight away, use Portainer → **Stacks → eddysgallery → Update the stack** with **Re-pull image and redeploy** turned on.
+
+{: .note }
+The updater only ever updates the `app` container, which carries the label `com.centurylinklabs.watchtower.enable`. It doesn't touch the database, cloudflared or anything else on the NAS. It needs Docker's control socket to do its job, which gives it the same power over Docker as Portainer has.
 
 {: .warning }
 **Don't re-run step 7** on a site that's in use. It would clash with the content already there. To refresh the NAS from the Mac again, start from an empty `postgres` folder, as described at the end of step 7.
@@ -364,4 +376,5 @@ Including `DATA_DIR` in the NAS's own backup or snapshot schedule is simplest. S
 | **Step 7: `/import/eddysgallery-data.sql: No such file or directory`**, or the site has no images, or the NAS's `postgres` folder stays empty | `DATA_DIR` isn't the folder's real path, so Docker created empty folders somewhere else. Find the real path: in UGOS Files, right-click the folder → **Properties**, or in Portainer look at another container's **Volumes** that use the same shared folder. Then go to **Stacks → eddysgallery → Editor**, correct `DATA_DIR` under *Environment variables*, and click **Update the stack**. The database starts fresh in the right folder, so carry on from step 6. |
 | **Step 7 fails with *duplicate key*** | Someone signed in or created content first. Reset as described at the end of step 7. |
 | **Portainer: *pull access denied*** | Step 4: the registry entry and its `read:packages` token. Or the Build image action hasn't run yet. |
+| **A new version doesn't appear** | Check **Actions → Build image** finished green, then `eddysgallery-updater-1` → **Logs**. *unauthorized* or *denied* means `GHCR_TOKEN` is missing or wrong (same token as step 4). |
 | **Need the site without Cloudflare** | `http://<nas-ip>:3080` always works on the home network. |

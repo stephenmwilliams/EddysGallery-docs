@@ -23,18 +23,19 @@ flowchart LR
     subgraph STACK["Portainer stack 'eddysgallery'"]
       A["app<br/>ghcr.io/stephenmwilliams/eddysgallery"]
       A --> D[("db<br/>Postgres 17")]
+      W["updater<br/>(Watchtower)"] -. "every 5 min:<br/>new image? recreate app" .-> A
     end
     A --- M[("DATA_DIR/media")]
     D --- P[("DATA_DIR/postgres")]
   end
   GH["GitHub Actions<br/>build-image.yml"] -- "push :latest" --> R["GitHub Container Registry"]
-  R -. "pull" .-> A
+  R -. "pull" .-> W
 ```
 
 | Piece | Where |
 |:------|:------|
 | Docker image | `Dockerfile`: Next.js standalone server, runs as an unprivileged user. Built for `linux/amd64` by `.github/workflows/build-image.yml` on every push to `main`. |
-| Stack | `deploy/nas/docker-compose.yml`: `db` and `app`. The app listens on the NAS at port `LAN_PORT` (3080). |
+| Stack | `deploy/nas/docker-compose.yml`: `db`, `app` and `updater`. The app listens on the NAS at port `LAN_PORT` (3080). `updater` ([Watchtower](https://github.com/nicholas-fedor/watchtower), label-scoped to `app`) polls the registry every 5 minutes and recreates `app` when `latest` changes. |
 | Cloudflare | `scripts/nas/cloudflare.mjs`: adds the hostname to the **existing** tunnel's routes (others are kept), plus the DNS record and the Access policy |
 | Secrets | `scripts/nas/make-stack-env.sh`: writes `~/.config/eddysgallery/stack.env` on the Mac, to paste into Portainer. Never committed. |
 | Content | `scripts/nas/export-data.sh`: database (data only) and the media folder |
@@ -52,4 +53,4 @@ The step-by-step instructions (folders, content, Portainer, Cloudflare Access an
 
 ## Updating
 
-Push to `main`. When the **Build image** action has finished, go to Portainer → **Stacks → eddysgallery** and choose **Update the stack** with **Re-pull image** ticked. Any new migrations run on start.
+Push to `main`. The **Build image** action publishes `:latest`, and within 5 minutes the `updater` container pulls it and recreates `app`. Any new migrations run on start. Stack webhooks would be quicker, but in Portainer they are a Business Edition feature, and they would mean exposing Portainer to GitHub.
