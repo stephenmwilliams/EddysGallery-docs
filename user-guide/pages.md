@@ -32,7 +32,7 @@ Most of the home page fills itself in from your paintings, restorations and jour
 | **Hero eyebrow** | The small line above the big heading, currently *Edwin Williams · Preston, Lancashire* |
 | **Hero heading** | The big heading |
 | **Hero text** | The sentence underneath |
-| **Main painting** | The large painting on the right. Leave it empty to use the newest *Featured* painting. |
+| **Main painting** | The first painting in the slideshow at the top, before your *Featured* paintings. Leave it empty to start with the newest featured painting. |
 | **Quote** | The quotation in the middle of the page (currently Nita Engle) |
 
 The **Contact & footer** tab holds your contact email, the line in the footer and links to any social media pages.

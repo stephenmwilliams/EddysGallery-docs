@@ -58,10 +58,11 @@ If a painting is available, you can put a **Price** in the box underneath. Leave
 
 ### Featured paintings
 
-Tick **Featured** to use a painting on the home page. The home page uses your **newest** featured paintings:
+Tick **Featured** to show a painting at the top of the home page. All your featured paintings take turns there, fading from one to the next every few seconds, newest first. Visitors can also click the dots or arrows underneath to choose one.
 
-- **The large picture at the top** is your newest featured painting. If a **Main painting** is chosen in [Home page & settings](pages.html#the-home-page), that one is used instead. Clear it to let your newest featured painting take its place.
-- **The picture above "Paintings & drawings"**, just below, is the next newest featured painting.
+- If a **Main painting** is chosen in [Home page & settings](pages.html#the-home-page), it always comes first.
+- Up to 12 featured paintings are shown. Untick **Featured** on older ones to keep the selection fresh.
+- The newest featured painting (after the Main painting) also appears above **Paintings & drawings**, further down the page.
 
 The Paintings page shows the paintings you added most recently first.
 
