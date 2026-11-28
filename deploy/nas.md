@@ -69,11 +69,11 @@ On the Mac, in the project folder:
 3. Copy the files across:
 
    ```bash
-   rsync -a --info=progress2 export/media/ /Volumes/docker/eddysgallery/media/
+   rsync -rt --progress export/media/ /Volumes/docker/eddysgallery/media/
    cp export/eddysgallery-data.sql /Volumes/docker/eddysgallery/import/
    ```
 
-   Dragging the folders in Finder works too. Copy the **contents** of `export/media` into `media`, not a `media` folder inside `media`.
+   `-rt` copies files and their dates only. Owners and permissions don't carry over SMB, and the app sets them itself when it starts. The copy takes a few minutes over Wi-Fi. Dragging the folders in Finder works too. Copy the **contents** of `export/media` into `media`, not a `media` folder inside `media`.
 
 4. Check: `/Volumes/docker/eddysgallery/media` should contain image files directly (`.jpg`, `.webp` …), and `import` should contain `eddysgallery-data.sql`.
 
