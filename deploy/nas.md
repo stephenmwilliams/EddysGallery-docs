@@ -253,17 +253,18 @@ Do this **before** step 9, so the site is never open to the public, not even for
 1. Go to **Zero Trust → Networks → Tunnels**.
 2. Click the tunnel your NAS's cloudflared uses. Its status should be **Healthy**. Then choose **Edit** (or **Configure**).
 3. Open the **Public Hostname** tab. In newer dashboards it's called **Published application routes**. Click **Add a public hostname** (or **Add a published application route**).
-4. Fill in:
+4. Fill in. Newer dashboards show a single **Service URL** box, older ones a **Type** list plus a **URL** box:
 
    | Field | Value |
    |:------|:------|
    | Subdomain | `eddysgallery` |
    | Domain | `stephenwilliams.net` |
    | Path | *(empty)* |
-   | Service → Type | **HTTP** |
-   | Service → URL | `<nas-ip>:3080`, for example `192.168.1.20:3080` |
+   | Service URL | `http://192.168.1.2:3080`. Older dashboards: Type **HTTP**, URL `192.168.1.2:3080` |
 
-5. Click **Save hostname** (or **Save**). Cloudflare creates the `eddysgallery` DNS record for you, and your other routes are unaffected.
+   Type the Service URL by hand, with **no `/` at the end and no trailing space**. If you get *"Bad Configuration: … is an invalid address, ingress rules don't support proxying to a different path"*, the box contains something after the port: clear it completely and retype it.
+
+5. Click **Add route** (older dashboards: **Save hostname**). Cloudflare creates the `eddysgallery` DNS record for you, and your other routes are unaffected.
 
 {: .note }
 **Which address to use.** Use the NAS's home-network address, not `localhost`. Inside the cloudflared container, `localhost` means that container, not the NAS. The one exception is a cloudflared container that runs with **host networking**: then `localhost:3080` works too.
