@@ -158,6 +158,8 @@ Portainer pulls `postgres:17.11-alpine` and the site image, then starts both con
 
    On its first start the app creates the database tables, which takes a few seconds. To watch it, click `eddysgallery-app-1` → **Logs**.
 
+8. **Check the folders are the right ones.** Look in the NAS's `eddysgallery/postgres` folder, in UGOS Files or Finder. It should now contain database files (`PG_VERSION`, `base`, …). If it's still **empty**, `DATA_DIR` doesn't match the folder's real path. Docker quietly created new, empty folders at the wrong path instead. Fix `DATA_DIR` (see *Troubleshooting*) before going on.
+
 {: .note }
 If deploying fails with *pull access denied* or *unauthorized*, the registry from step 4 isn't being used. Check the token has `read:packages`, and that the Registry URL is exactly `ghcr.io`.
 
@@ -357,6 +359,7 @@ Including `DATA_DIR` in the NAS's own backup or snapshot schedule is simplest. S
 | **`db` won't start: *could not change permissions* / *directory not empty*** | `postgres` wasn't empty, or the shared folder blocks permission changes. Use an empty folder, and check the share isn't restricted to a single user. |
 | **Pages load but images are broken** | `media` was copied one level too deep (`media/media/…`), see step 2.4. Or the media folder isn't writable: check the `app` logs for the entrypoint's ownership warning. |
 | **Uploading images fails in the admin** | Same as above: `media` must be writable. Restart `app` so the entrypoint can fix its ownership. |
+| **Step 7: `/import/eddysgallery-data.sql: No such file or directory`**, or the site has no images, or the NAS's `postgres` folder stays empty | `DATA_DIR` isn't the folder's real path, so Docker created empty folders somewhere else. Find the real path: in UGOS Files, right-click the folder → **Properties**, or in Portainer look at another container's **Volumes** that use the same shared folder. Then go to **Stacks → eddysgallery → Editor**, correct `DATA_DIR` under *Environment variables*, and click **Update the stack**. The database starts fresh in the right folder, so carry on from step 6. |
 | **Step 7 fails with *duplicate key*** | Someone signed in or created content first. Reset as described at the end of step 7. |
 | **Portainer: *pull access denied*** | Step 4: the registry entry and its `read:packages` token. Or the Build image action hasn't run yet. |
 | **Need the site without Cloudflare** | `http://<nas-ip>:3080` always works on the home network. |
