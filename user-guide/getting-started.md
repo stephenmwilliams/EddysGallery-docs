@@ -66,6 +66,8 @@ To get back to the dashboard from anywhere, click the blue blot in the top-left 
 
 ## Finding your way around
 
+- **From the website itself:** while you're logged in, every page of the website shows a blue **Edit this page** button in the bottom-left corner. Click it to go straight to that painting, restoration, journal post or page in the admin area. On the home page it opens the home page settings, and on a list page (such as Paintings) it opens the list. Visitors never see this button.
+
 - The **menu button** (three lines, top left) opens a list of every section.
 
   ![The side menu, opened with the three-lines button](images/02b-side-menu.png)
