@@ -27,7 +27,18 @@ This is read aloud to people with poor sight, and it helps Google find your pain
 
 ## All your pictures in one place
 
-**Images** on the dashboard shows every picture on the website. You can change a picture's description there, or choose the **focal point** (the part that stays in view when the picture is cropped for a small box).
+**Images** on the dashboard shows every picture on the website. You can change a picture's description there.
+
+### Choosing which part of a picture stays in view
+
+Some boxes on the website, like the cards on the home page and the Restoration page, are a fixed shape, so a picture has to be trimmed to fit. To choose which part is kept:
+
+1. Open the picture: in **Images**, or by clicking the picture inside a painting, restoration or journal post.
+2. In **How this picture looks on the website**, click the most important part of the picture, such as a face or a building. A blue dot marks it.
+3. The small previews alongside show exactly how each card will look. Click somewhere else until you're happy.
+4. Click **Save**.
+
+**Reset to the middle** puts it back to how it was.
 
 ![The image library](images/16-images.png)
 
