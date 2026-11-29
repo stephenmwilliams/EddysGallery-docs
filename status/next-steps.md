@@ -28,11 +28,17 @@ In order. Each step can ship on its own.
 
 ## 3. Online test site
 
-*In progress*
+*Done, 28 November 2026*
 
-- Docker image, migrations and a Portainer stack for the home NAS, published at `eddysgallery.stephenwilliams.net` through a Cloudflare Tunnel, behind Cloudflare Access. See [Test site on the NAS](../architecture/nas.html).
-- Load the content, then create Edwin's account.
-- Fix the lint configuration, replace the template tests, and add a GitHub Actions check.
+- Running on the NAS at `eddysgallery.stephenwilliams.net` through the Cloudflare Tunnel, behind Cloudflare Access. See [Deploying to the NAS](../deploy/nas/).
+- New versions install themselves within 5 minutes of a build.
+- Still to do: **nightly backups** of the database and images, and the housekeeping below.
+
+## 3a. Housekeeping
+
+*About an evening*
+
+- Fix the lint configuration, replace the template tests with a few real ones (pages render, lightbox, enquiry form), and run them on GitHub before each image build.
 
 ## 4. Edwin's review
 
@@ -47,6 +53,8 @@ In order. Each step can ship on its own.
 ## 5. Go live
 
 *An evening, plus a day for DNS to settle*
+
+- Decide where the live site runs: the NAS (remove the Access lock, add backups off the NAS), or a hosting service with cloud image storage.
 
 - Point `eddysgallery.co.uk` at the new site. **Leave the email (MX) records untouched**, so info@ keeps working.
 - Check every old URL redirects. Submit the sitemap to Google Search Console.
@@ -68,3 +76,4 @@ In order. Each step can ship on its own.
 | Restoration commissions | Offer paid restorations with photo upload in the enquiry form, or only show the work |
 | Workshops | List dates on the Workshops page, or keep it as "get in touch" |
 | Family photographs | Confirm that people named in restorations are happy to stay on the site |
+| Logo | Ideas for a mark to replace the blue blot |
