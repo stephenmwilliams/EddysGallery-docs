@@ -34,7 +34,24 @@ You can add your own pages, for example "Commissions" or "Exhibitions".
 
 Each page gets its own web address, made from its title: a page called *Commissions* is at **eddysgallery.co.uk/commissions**. The **Where this page appears** box on the right shows the address, with a link to open the page.
 
-**A new page isn't in the menu until you say so.** Until then, visitors can only reach it from a link, for example in a journal post or an email. To add it to the menu at the top of every page (and the footer), tick **Show in the menu** on the right. It appears just before *Contact*. If the title is long, type a shorter **Name in the menu**.
+**A new page isn't in the menu until you say so.** Until then, visitors can only reach it from a link, for example in a journal post or an email. To add it, use **Place in the menu** in the same box on the right:
+
+- **In the menu (top level)** adds it to the menu at the top of every page, just before *Contact*.
+- **Under "About"** (or any other item) puts it in a drop-down beneath that item.
+- **Not in the menu** takes it out again.
+
+The menu changes straight away, but a page only shows in it once it's published.
+
+## The menu
+
+To rearrange the whole menu, go to **Menu** (under *Settings* on the dashboard).
+
+- **Drag** an item by its dotted handle to move it up or down.
+- Click an item to open it. **This menu item opens** chooses whether it goes to one of your pages, a section of the website (such as Paintings), or another web address (such as your Facebook page). **Name in the menu** lets you give it a shorter name.
+- **Add sub-menu item** inside an item creates a drop-down beneath it. On a computer the drop-down appears when you point at the item; on a phone the sub-items are listed underneath it.
+- **Add menu item** at the bottom adds a new top-level item.
+
+Click **Save** when you're done. Deleting a page takes it out of the menu automatically.
 
 ## The home page
 
