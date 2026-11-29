@@ -23,6 +23,19 @@ The **About** and **Workshops** pages were copied from the old website. To chang
 {: .note }
 The Workshops page still says workshop enquiries should be sent to info@eddysgallery.co.uk. Now there's a contact form, you might like to change that to "use the contact page". If you run workshops on set dates, you could list them here too.
 
+
+## Adding a new page
+
+You can add your own pages, for example "Commissions" or "Exhibitions".
+
+1. Go to **Pages** and click **Create new**.
+2. Give it a **title**, and add the words and pictures.
+3. Click **Publish changes**.
+
+Each page gets its own web address, made from its title: a page called *Commissions* is at **eddysgallery.co.uk/commissions**. The **Where this page appears** box on the right shows the address, with a link to open the page.
+
+**A new page isn't in the menu until you say so.** Until then, visitors can only reach it from a link, for example in a journal post or an email. To add it to the menu at the top of every page (and the footer), tick **Show in the menu** on the right. It appears just before *Contact*. If the title is long, type a shorter **Name in the menu**.
+
 ## The home page
 
 Most of the home page fills itself in from your paintings, restorations and journal posts. The words at the top, and the main painting, are set in **Home page & settings** (at the bottom of the dashboard).
