@@ -79,8 +79,8 @@ To get back to the dashboard from anywhere, click the blue blot in the top-left 
 
 Click **Website visitors** on the dashboard, or **Analytics** at the bottom of the side menu. You'll see:
 
-- how many **visitors** came and how many **pages** they looked at, compared with the period before
-- a bar chart of visitors per day (point at a bar to see that day's numbers)
+- how many **pages** were viewed, how many **visitors** came, and how many **came back**, compared with the period before
+- a bar chart of pages viewed per day (point at a bar to see that day's numbers)
 - your **most viewed** paintings, posts and pages
 - **where visitors came from**, such as Facebook or Google
 - their **countries** and whether they used a **phone, tablet or computer**
@@ -88,7 +88,7 @@ Click **Website visitors** on the dashboard, or **Analytics** at the bottom of t
 Use the buttons at the top right to switch between the last 7 days, 30 days, 3 months or 12 months.
 
 {: .note }
-Your own visits don't count while you're logged in. No cookies are used and nobody can be identified: a visitor is counted once a day and then forgotten.
+Visitors see a small banner asking whether they accept a cookie. Only people who click **Accept** can be counted as visitors and return visitors; everyone's page views are counted either way. Your own visits don't count while you're logged in. The website's **Privacy & cookies** page (linked at the bottom of every page) explains all this to visitors.
 
 ## On a phone or tablet
 
