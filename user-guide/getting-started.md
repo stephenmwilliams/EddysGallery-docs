@@ -75,6 +75,21 @@ To get back to the dashboard from anywhere, click the blue blot in the top-left 
 - The **path at the top** (for example *Paintings / Eilean Donan Castle*) shows where you are. Click any part of it to go back.
 - In any list, use the **search box** to find something by name.
 
+## Who's looking at the website
+
+Click **Website visitors** on the dashboard, or **Analytics** at the bottom of the side menu. You'll see:
+
+- how many **visitors** came and how many **pages** they looked at, compared with the period before
+- a bar chart of visitors per day (point at a bar to see that day's numbers)
+- your **most viewed** paintings, posts and pages
+- **where visitors came from**, such as Facebook or Google
+- their **countries** and whether they used a **phone, tablet or computer**
+
+Use the buttons at the top right to switch between the last 7 days, 30 days, 3 months or 12 months.
+
+{: .note }
+Your own visits don't count while you're logged in. No cookies are used and nobody can be identified: a visitor is counted once a day and then forgotten.
+
 ## On a phone or tablet
 
 The admin area works on a phone or tablet too. You can photograph a finished painting and publish it straight away.
